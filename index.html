@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10101a">
+  <title>TDAS STUDIO | Independent Game Production</title>
+  <meta name="description" content="Discover games created by TDAS STUDIO. Play Ember Keep online.">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #10101a;
+      color: white;
+      line-height: 1.6;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 8%;
+      border-bottom: 1px solid #292938;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    nav a {
+      color: #ddd;
+      text-decoration: none;
+      margin-left: 22px;
+      font-size: 14px;
+    }
+
+    .hero {
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 20px;
+      background:
+        radial-gradient(ellipse at center, #47251e 0%, #191521 48%, #10101a 78%);
+    }
+
+    .tag {
+      color: #ffad62;
+      letter-spacing: 4px;
+      font-size: 12px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 9vw, 76px);
+      letter-spacing: 5px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      color: #c4c1cc;
+      max-width: 550px;
+      margin-bottom: 30px;
+    }
+
+    .button {
+      display: inline-block;
+      background: #ed7b32;
+      color: white;
+      padding: 14px 35px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .button:hover {
+      background: #ff984f;
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 75px 8%;
+    }
+
+    .section-title {
+      font-size: 30px;
+      margin-bottom: 30px;
+    }
+
+    .game-card {
+      max-width: 650px;
+      background: #1b1b29;
+      border: 1px solid #343447;
+      border-radius: 12px;
+      padding: 30px;
+    }
+
+    .game-card h3 {
+      font-size: 27px;
+      margin-bottom: 10px;
+    }
+
+    .game-card p {
+      color: #bbb9c6;
+      margin-bottom: 22px;
+    }
+
+    .status {
+      display: inline-block;
+      color: #86e6a1;
+      font-size: 12px;
+      margin-bottom: 15px;
+    }
+
+    .about {
+      background: #171723;
+    }
+
+    .about p {
+      max-width: 700px;
+      color: #c4c1cc;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 15px;
+      border-top: 1px solid #292938;
+      color: #999;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav a {
+        margin: 0 8px;
+      }
+
+      section {
+        padding: 55px 6%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">TDAS STUDIO</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#games">Games</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="tag">INDEPENDENT GAME PRODUCTION</div>
+      <h1>TDAS STUDIO</h1>
+      <p>
+        Ideas become worlds. Worlds become games.
+        Discover independent gaming experiences created by TDAS STUDIO.
+      </p>
+      <a class="button" href="#games">EXPLORE GAMES</a>
+    </section>
+
+    <section id="games">
+      <h2 class="section-title">OUR GAMES</h2>
+
+      <div class="game-card">
+        <span class="status">● AVAILABLE NOW</span>
+        <h3>EMBER KEEP</h3>
+        <p>
+          Enter Ember Keep and experience an independent
+          browser game created by TDAS.
+          Play directly online without installing anything.
+        </p>
+        <a class="button"
+           href="https://tdas-009.github.io/my-html-game/"
+           target="_blank"
+           rel="noopener">
+          ▶ PLAY NOW
+        </a>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <h2 class="section-title">ABOUT TDAS STUDIO</h2>
+      <p>
+        TDAS STUDIO is an independent game production brand
+        focused on creating original gaming experiences.
+        Ember Keep is the beginning of the journey.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>TDAS STUDIO</p>
+    <p>Created by TDAS</p>
+    <p>Independent Game Production</p>
+    <p>© 2026 TDAS. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
