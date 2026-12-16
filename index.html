@@ -4,9 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10101a">
+  <meta name="theme-color" content="#090a0f">
+
   <title>TDAS STUDIO | Independent Game Production</title>
-  <meta name="description" content="Discover games created by TDAS STUDIO. Play Ember Keep online.">
+  <meta name="description" content="Welcome to TDAS STUDIO. Discover independent games and play Ember Keep online.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     * {
@@ -15,144 +20,334 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: Arial, sans-serif;
-      background: #10101a;
-      color: white;
+      background: #090a0f;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
       line-height: 1.6;
     }
 
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+
     header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 10, 15, 0.94);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid #252630;
+    }
+
+    .navbar {
+      min-height: 76px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: 22px 8%;
-      border-bottom: 1px solid #292938;
+      justify-content: space-between;
     }
 
     .logo {
-      font-size: 23px;
-      font-weight: bold;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 21px;
+      font-weight: 800;
       letter-spacing: 2px;
     }
 
-    nav a {
-      color: #ddd;
-      text-decoration: none;
-      margin-left: 22px;
-      font-size: 14px;
+    .logo span {
+      color: #ff823d;
     }
+
+    nav {
+      display: flex;
+      gap: 30px;
+    }
+
+    nav a {
+      color: #c4c4ce;
+      font-size: 13px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ff823d;
+    }
+
+    /* HERO */
 
     .hero {
-      min-height: 520px;
+      min-height: 570px;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
       text-align: center;
-      padding: 60px 20px;
+      position: relative;
+      overflow: hidden;
       background:
-        radial-gradient(ellipse at center, #47251e 0%, #191521 48%, #10101a 78%);
+        radial-gradient(ellipse at 50% 65%, #49251d 0%, #21151b 32%, #090a0f 75%);
     }
 
-    .tag {
-      color: #ffad62;
-      letter-spacing: 4px;
-      font-size: 12px;
-      margin-bottom: 20px;
+    .hero-content {
+      width: 100%;
+      padding: 100px 15px;
+      position: relative;
+      z-index: 1;
     }
 
-    h1 {
-      font-size: clamp(42px, 9vw, 76px);
+    .eyebrow {
+      color: #ff9a60;
+      font-size: 11px;
+      font-weight: 700;
       letter-spacing: 5px;
-      margin-bottom: 15px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(38px, 8vw, 78px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 3px;
+    }
+
+    .hero h1 span {
+      color: #ff823d;
     }
 
     .hero p {
-      color: #c4c1cc;
-      max-width: 550px;
-      margin-bottom: 30px;
+      max-width: 610px;
+      margin: 24px auto 32px;
+      color: #b9b9c5;
+      font-size: 15px;
     }
 
-    .button {
+    .btn {
       display: inline-block;
-      background: #ed7b32;
+      padding: 14px 30px;
+      background: #f07832;
       color: white;
-      padding: 14px 35px;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: bold;
-      transition: 0.2s;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      transition: 0.3s;
+      box-shadow: 0 0 25px rgba(240, 120, 50, 0.18);
     }
 
-    .button:hover {
-      background: #ff984f;
-      transform: translateY(-2px);
+    .btn:hover {
+      background: #ff9657;
+      transform: translateY(-3px);
+      box-shadow: 0 0 30px rgba(240, 120, 50, 0.4);
     }
 
-    section {
-      padding: 75px 8%;
+    .outline-btn {
+      display: inline-block;
+      margin-left: 12px;
+      padding: 13px 28px;
+      border: 1px solid #62616b;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      transition: 0.3s;
     }
 
-    .section-title {
-      font-size: 30px;
-      margin-bottom: 30px;
+    .outline-btn:hover {
+      border-color: #ff823d;
+      color: #ff9a60;
     }
 
-    .game-card {
-      max-width: 650px;
-      background: #1b1b29;
-      border: 1px solid #343447;
-      border-radius: 12px;
-      padding: 30px;
+    /* SECTION HEADINGS */
+
+    .section {
+      padding: 85px 0;
     }
 
-    .game-card h3 {
-      font-size: 27px;
+    .section-label {
+      color: #ff823d;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 4px;
       margin-bottom: 10px;
     }
 
-    .game-card p {
-      color: #bbb9c6;
-      margin-bottom: 22px;
+    .section-heading {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(25px, 4vw, 36px);
+      margin-bottom: 35px;
     }
 
-    .status {
-      display: inline-block;
-      color: #86e6a1;
-      font-size: 12px;
-      margin-bottom: 15px;
+    /* GAME CARD */
+
+    .game-card {
+      background: linear-gradient(135deg, #1b1c27, #11121a);
+      border: 1px solid #30313c;
+      border-radius: 12px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      transition: 0.3s;
     }
+
+    .game-card:hover {
+      border-color: #a95832;
+      transform: translateY(-4px);
+    }
+
+    .game-art {
+      min-height: 300px;
+      background:
+        linear-gradient(0deg, rgba(9,10,15,.25), rgba(9,10,15,.1)),
+        url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=85')
+        center/cover;
+    }
+
+    .game-info {
+      padding: 38px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .available {
+      color: #7ee3a0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 17px;
+    }
+
+    .game-info h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(24px, 4vw, 34px);
+      margin-bottom: 14px;
+    }
+
+    .game-info p {
+      color: #aaaab7;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    /* ABOUT */
 
     .about {
-      background: #171723;
+      background: #11121a;
+      border-top: 1px solid #242530;
+      border-bottom: 1px solid #242530;
     }
 
-    .about p {
-      max-width: 700px;
-      color: #c4c1cc;
+    .about-content {
+      max-width: 750px;
     }
+
+    .about-content p {
+      color: #b5b5c0;
+      font-size: 15px;
+      margin-top: 15px;
+    }
+
+    .values {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 35px;
+    }
+
+    .value-card {
+      padding: 23px;
+      border: 1px solid #30313c;
+      background: #171822;
+      border-radius: 9px;
+    }
+
+    .value-card h3 {
+      color: #ff9457;
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .value-card p {
+      color: #a6a6b3;
+      font-size: 12px;
+    }
+
+    /* FOOTER */
 
     footer {
+      padding: 35px 0;
       text-align: center;
-      padding: 30px 15px;
-      border-top: 1px solid #292938;
-      color: #999;
-      font-size: 13px;
+      color: #92929e;
+      font-size: 12px;
     }
 
-    @media (max-width: 600px) {
-      header {
+    .footer-logo {
+      font-family: 'Orbitron', sans-serif;
+      color: white;
+      font-size: 17px;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    footer span {
+      color: #ff823d;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 700px) {
+      .navbar {
         flex-direction: column;
+        padding: 18px 0;
         gap: 15px;
       }
 
-      nav a {
-        margin: 0 8px;
+      nav {
+        gap: 20px;
       }
 
-      section {
-        padding: 55px 6%;
+      .hero {
+        min-height: 480px;
+      }
+
+      .hero-content {
+        padding: 75px 10px;
+      }
+
+      .outline-btn {
+        margin: 12px 0 0;
+      }
+
+      .game-card {
+        grid-template-columns: 1fr;
+      }
+
+      .game-art {
+        min-height: 220px;
+      }
+
+      .game-info {
+        padding: 26px;
+      }
+
+      .values {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 65px 0;
       }
     }
   </style>
@@ -161,60 +356,137 @@
 <body>
 
   <header>
-    <div class="logo">TDAS STUDIO</div>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#games">Games</a>
-      <a href="#about">About</a>
-    </nav>
+    <div class="container navbar">
+      <a href="#home" class="logo">TDAS <span>STUDIO</span></a>
+
+      <nav>
+        <a href="#home">HOME</a>
+        <a href="#games">GAMES</a>
+        <a href="#about">ABOUT</a>
+      </nav>
+    </div>
   </header>
 
   <main>
+
     <section class="hero" id="home">
-      <div class="tag">INDEPENDENT GAME PRODUCTION</div>
-      <h1>TDAS STUDIO</h1>
-      <p>
-        Ideas become worlds. Worlds become games.
-        Discover independent gaming experiences created by TDAS STUDIO.
-      </p>
-      <a class="button" href="#games">EXPLORE GAMES</a>
-    </section>
+      <div class="container hero-content">
 
-    <section id="games">
-      <h2 class="section-title">OUR GAMES</h2>
+        <div class="eyebrow">INDEPENDENT GAME PRODUCTION</div>
 
-      <div class="game-card">
-        <span class="status">● AVAILABLE NOW</span>
-        <h3>EMBER KEEP</h3>
+        <h1>
+          WE CREATE<br>
+          <span>WORLDS.</span>
+        </h1>
+
         <p>
-          Enter Ember Keep and experience an independent
-          browser game created by TDAS.
-          Play directly online without installing anything.
+          Ideas become worlds. Worlds become games.
+          Discover original gaming experiences created
+          by TDAS STUDIO.
         </p>
-        <a class="button"
-           href="https://tdas-009.github.io/my-html-game/"
-           target="_blank"
-           rel="noopener">
-          ▶ PLAY NOW
-        </a>
+
+        <a href="#games" class="btn">EXPLORE GAMES →</a>
+
+        <a href="#about" class="outline-btn">OUR STUDIO</a>
+
       </div>
     </section>
 
-    <section class="about" id="about">
-      <h2 class="section-title">ABOUT TDAS STUDIO</h2>
-      <p>
-        TDAS STUDIO is an independent game production brand
-        focused on creating original gaming experiences.
-        Ember Keep is the beginning of the journey.
-      </p>
+    <section class="section" id="games">
+      <div class="container">
+
+        <div class="section-label">DISCOVER OUR WORK</div>
+        <h2 class="section-heading">FEATURED GAME</h2>
+
+        <div class="game-card">
+
+          <div class="game-art"></div>
+
+          <div class="game-info">
+
+            <div class="available">● AVAILABLE NOW</div>
+
+            <h3>EMBER KEEP</h3>
+
+            <p>
+              Enter Ember Keep and discover an independent
+              browser gaming experience created by TDAS.
+              Your adventure begins here.
+            </p>
+
+            <a
+              href="https://tdas-009.github.io/my-html-game/"
+              class="btn"
+              target="_blank"
+              rel="noopener noreferrer">
+              ▶ PLAY NOW
+            </a>
+
+          </div>
+        </div>
+
+      </div>
     </section>
+
+    <section class="section about" id="about">
+      <div class="container">
+
+        <div class="about-content">
+
+          <div class="section-label">WHO WE ARE</div>
+
+          <h2 class="section-heading">ABOUT TDAS STUDIO</h2>
+
+          <p>
+            TDAS STUDIO is an independent game production
+            brand focused on creating original gaming
+            experiences.
+          </p>
+
+          <p>
+            We believe every great game begins with an idea.
+            Ember Keep is the beginning of our journey.
+          </p>
+
+        </div>
+
+        <div class="values">
+
+          <div class="value-card">
+            <h3>CREATIVITY</h3>
+            <p>Turning original ideas into gaming experiences.</p>
+          </div>
+
+          <div class="value-card">
+            <h3>INDEPENDENCE</h3>
+            <p>Building games with our own creative vision.</p>
+          </div>
+
+          <div class="value-card">
+            <h3>AMBITION</h3>
+            <p>Learning, improving and creating more worlds.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
   </main>
 
   <footer>
-    <p>TDAS STUDIO</p>
-    <p>Created by TDAS</p>
-    <p>Independent Game Production</p>
-    <p>© 2026 TDAS. All rights reserved.</p>
+    <div class="container">
+
+      <div class="footer-logo">TDAS <span>STUDIO</span></div>
+
+      <p>Created by TDAS</p>
+      <p>Independent Game Production</p>
+
+      <p style="margin-top: 14px;">
+        © 2026 TDAS. All rights reserved.
+      </p>
+
+    </div>
   </footer>
 
 </body>
